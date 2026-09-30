@@ -145,27 +145,6 @@ Which?
 
 Do not start executing without the user's choice.
 
-## Worked micro-example (shape to imitate)
-
-```markdown
-### Task 2: Input validation
-
-**Files:**
-- Modify: `src/validate.py:10-20`
-- Test: `tests/test_validate.py`
-
-**Interfaces:**
-- Consumes: `parse_input(raw: str) -> dict` (Task 1)
-- Produces: `validate(data: dict) -> dict | ValidationError`
-
-- [ ] Step 1: Write the failing test
-      test("rejects empty email", ...) → expects ValidationError("email required")
-- [ ] Step 2: Run it — expected FAIL with "NameError: validate is not defined"
-- [ ] Step 3: Minimal `validate()` — only the empty-email check
-- [ ] Step 4: Run it — expected PASS; run full suite — expected PASS
-- [ ] Step 5: Commit — `git add src/validate.py tests/test_validate.py && git commit -m "feat: reject empty email"`
-```
-
-Every task in the plan must look like this: files pinned, interfaces exact,
-test code present, verification expected-output stated.
+Every task in the plan must match the section 6 template exactly: files pinned,
+interfaces exact, test code present, verification expected-output stated.
 

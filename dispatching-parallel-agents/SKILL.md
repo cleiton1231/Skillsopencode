@@ -1,6 +1,6 @@
 ---
 name: dispatching-parallel-agents
-description: "Load when 3+ test files or subsystems fail independently with no shared state and sequential fixing would be slow. Dispatches one subagent (task tool, type general) per independent problem, in parallel."
+description: "Load when 3+ test files or subsystems fail independently with no shared state and sequential fixing would be slow. Dispatches one subagent (subagent tool, agent general) per independent problem, in parallel."
 ---
 
 # Dispatching Parallel Agents
@@ -20,7 +20,7 @@ there are 3+ of them. One or two related failures — fix inline yourself.
    - Constraints: do not change other code
    - Expected return: summary of root cause and what was fixed
    - Context: paste the actual error messages and test names
-3. **Dispatch all agents (tool `task`, type `general`) in ONE response** — same-response dispatches run in parallel.
+3. **Dispatch all agents (tool `subagent`, agent type `general`) in ONE response** — same-response dispatches run in parallel.
 4. **Integrate:** read each summary, check for conflicts, run the full test suite, spot-check the diff.
 
 ## Prompt rules

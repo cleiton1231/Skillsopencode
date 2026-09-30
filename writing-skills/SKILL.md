@@ -21,8 +21,8 @@ when editing) and `description` (1–2 sentences: WHEN to load in OpenCode +
 what it does; never summarize the workflow — agents then follow the
 description instead of the body; must not trigger on small talk or trivial git).
 
-Body: executable steps in English, tools = `read`, `write`, `edit`, `bash`,
-`grep`, `glob`, `skill`, `task` (subagents). Flow: short plan → user approval
+Body: executable steps in English, tools = `read`, `write`, `edit`, `shell`,
+`grep`, `glob`, `skill`, `subagent` (subagents). Flow: short plan → user approval
 → minimal diff → verify. Assume small personal repos. Reference other skills
 by name, never with `@` (it force-loads and burns context).
 
@@ -32,7 +32,7 @@ by name, never with `@` (it force-loads and burns context).
 IRON LAW: NO SKILL (OR EDIT) WITHOUT A FAILING TEST FIRST
 ```
 
-1. **RED — baseline:** run a pressure scenario with a subagent (tool `task`,
+1. **RED — baseline:** run a pressure scenario with a subagent (tool `subagent`,
    single-shot) WITHOUT the skill. Document verbatim what it does wrong and
    which rationalizations it uses. If the no-skill control doesn't fail, don't
    author the skill.

@@ -1,6 +1,6 @@
 ---
 name: requesting-code-review
-description: "Load after completing a major feature or task, or before merging, to have the diff reviewed. Dispatches a reviewer subagent (task tool) over the commit range and acts on findings by severity."
+description: "Load after completing a major feature or task, or before merging, to have the diff reviewed. Dispatches a reviewer subagent (subagent tool) over the commit range and acts on findings by severity."
 ---
 
 # Requesting Code Review
@@ -18,7 +18,7 @@ refactoring, after fixing a complex bug.
    BASE_SHA=$(git rev-parse HEAD~1)   # or the merge-base for whole-branch review
    HEAD_SHA=$(git rev-parse HEAD)
    ```
-2. **Dispatch the reviewer** (tool `task`, type `general`) with:
+2. **Dispatch the reviewer** (tool `subagent`, agent `general`) with:
    - DESCRIPTION: one-line summary of what was built
    - REQUIREMENTS: what it should do (task or spec text)
    - BASE_SHA / HEAD_SHA

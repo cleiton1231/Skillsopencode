@@ -1,6 +1,6 @@
 ---
 name: subagent-driven-development
-description: "Load when executing a multi-task plan where tasks are mostly independent and per-task review is wanted. One implementer subagent per task (task tool) plus a task review after each. Skip for small plans — executing-plans is simpler."
+description: "Load when executing a multi-task plan where tasks are mostly independent and per-task review is wanted. One implementer subagent per task (subagent tool) plus a task review after each. Skip for small plans — executing-plans is simpler."
 ---
 
 # Subagent-Driven Development
@@ -17,7 +17,7 @@ and the plan is long.
    - Isolated workspace via using-git-worktrees (never main/master without user consent).
    - Ledger file: `<repo>/.superpowers/sdd/<plan-name>/progress.md`, first line `# SDD ledger — plan: <plan path>`. Tasks with `Task <N>: complete` are DONE — never re-dispatch. After context compaction, trust the ledger and `git log` over memory.
    - Read the plan once; note Global Constraints; one todo per task.
-2. **Per task: dispatch the implementer** (tool `task`, type `general`)
+2. **Per task: dispatch the implementer** (tool `subagent`, agent `general`)
    - Record BASE = `git rev-parse HEAD` first.
    - Extract the task's full text to a brief file; dispatch references the brief path as requirements ("use values verbatim") plus: where the task fits, interfaces from earlier tasks, resolution of ambiguities, report-file path.
    - The implementer never dispatches its own subagents. Never run two implementers in parallel.
