@@ -1,0 +1,24 @@
+{
+  // Exemplo: mesclar este bloco no ~/.config/opencode/opencode.jsonc
+  // Esforço por tarefa: plan=#max, build=#high, workers=#high/#low.
+  // Variant sempre pinada — subagente sem variant perde o effort.
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/glm-5.3#high",
+  "default_agent": "build",
+  "agents": {
+    "title": { "model": "opencode/deepseek-v4.1-flash#low" },
+    "summary": { "model": "opencode/deepseek-v4.1-flash#low" },
+    "compaction": { "model": "opencode/deepseek-v4.1-flash#low" },
+    "build": {
+      "description": "Executor: edita repo, roda tools, segue o plano"
+    },
+    "plan": {
+      "model": "opencode-go/glm-5.3#max",
+      "description": "Só planeja. Não edita arquivo."
+    },
+    "general": { "model": "opencode/deepseek-v4.1-flash#high" },
+    "explore": { "model": "opencode/deepseek-v4.1-flash#low" }
+    // Agentes próprios (reviewer, researcher, tester, documenter) ficam em
+    // ~/.config/opencode/agents/*.md — ver pasta agents/ do repo.
+  }
+}
